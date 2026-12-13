@@ -7,7 +7,7 @@
 **Planning baseline:** 2026-12-08  
 **Target runtime:** RxJS 7.8.2 · TypeScript  
 **Status:** Agreed architectural direction; this plan does not assert milestone completion.  
-**Revision:** Completion of the Conceptual Foundations (ADR-011, 2026-12-12); retains ADR-009 and ADR-010.
+**Revision:** Completion of the Conceptual Foundations (ADR-011, 2026-12-12); retains ADR-009 and ADR-010; adds proposed ADR-012 (2026-12-13).
 
 ## 1. Separation of planning and implementation
 
@@ -436,6 +436,28 @@ CF may proceed alongside bounded implementation and OP reviews. Each accepted CF
 
 **Next:** final conceptual review of CF-06 and the declared scope, then continue the existing OP and RIL/CSE tracks. The CF contracts inform the bounded vertical slice and existing M01–M09 integration; acceptance does not itself implement or authorize deployment of the CSE. Canonical artifacts and gate status remain in [rxjs-cf](https://github.com/hansschenker/rxjs-cf).
 
+### ADR-012 — Schema-constrained interpretation with Structured Outputs
+
+**Proposal (2026-12-13):** Establish [rxjs-structured-output](https://github.com/hansschenker/rxjs-structured-output) as a complementary SO-xx research and adapter-prototyping repository. SO-01 documents the proposal; acceptance and executable integration remain open. This extends the Understanding Engine's interpretation step, not a new independent construction runtime or replacement for M01–M09.
+
+The LLM receives authored intention, selected semantic knowledge and a supported output schema, and produces an inspectable semantic candidate. The existing typed RIL, evidence-based resolution and canonical RIM contracts remain authoritative. For bounded supported profiles a direct RIM-shaped candidate is possible, but provider validity is not canonical acceptance. RIM v0.1 concurrency and v0.2 linear-workflow profiles coexist; SO-02 audits and pins them before deriving a provider-compatible wire representation. No duplicate canonical schema or vocabulary.
+
+Separate structural adherence from semantic correctness, construction correctness and independent behavioral verification. Represent missing required decisions, conflicts and unsupported behavior explicitly; distinguish model refusal, incomplete response and API failure. Do not infer cancellation from mere result freshness, or share executions implicitly. The adapter describes an on-demand request; unsubscription stops delivery and requests transport cancellation without promising remote execution stopped. No automatic execution or behavior-changing defaults.
+
+The production interpreter interface remains provider-independent; OpenAI Structured Outputs is the initial candidate implementation. Keep credentials server-side and local runtime validation independent of the model.
+
+| Workstream | Scope |
+| --- | --- |
+| SO-01 | Conceptual foundations and repository integration |
+| SO-02 | Canonical schema contract and versioned provider mapping |
+| SO-03 | Bounded OpenAI adapter with failure and lifetime tests |
+| SO-04 | Relevant RKU and Conceptual Foundations integration |
+| SO-05 | Independently reviewed interpretation benchmarks |
+| SO-06 | Semantic diagnostics and resolution gates |
+| SO-07 | Integration into the existing CSE architecture |
+
+See the [SO roadmap](https://github.com/hansschenker/rxjs-structured-output/blob/main/docs/ROADMAP.md) and [SO-01](https://github.com/hansschenker/rxjs-structured-output/blob/main/docs/SO-01.md). Continue OP-05 and the existing operator knowledge programme; SO-02 and implementation are deferred until the supported semantic scope is established. The new repository is registered in the [Knowledge Web](https://github.com/hansschenker/rxjs-knowledge-web).
+
 ## 4. Target implementation repository layout
 
 ```text
@@ -650,6 +672,7 @@ Use this slice early to validate RIL → evidence-based resolution → RIM → C
 | [rxjs-semantic-grammar](https://github.com/hansschenker/rxjs-semantic-grammar) | Interpretation knowledge; adapt to Embedded DSL direction | M02 |
 | [rxjs-ril](https://github.com/hansschenker/rxjs-ril) | Reactive Intention Language | M03 |
 | [rxjs-rim](https://github.com/hansschenker/rxjs-rim) | Reactive Intention Model | M04 |
+| [rxjs-structured-output](https://github.com/hansschenker/rxjs-structured-output) | Schema-constrained interpretation research; canonical RIM adaptation and provider-independent candidate contract | M02–M04, M09 (proposed SO-xx) |
 | [rxjs-formal-way](https://github.com/hansschenker/rxjs-formal-way) | Formal behavior and composition | M06, M08 |
 | [rxjs-operator-mealy-tuples](https://github.com/hansschenker/rxjs-operator-mealy-tuples) | State transitions and actions | M05, M08 |
 | [rxjs-ltl](https://github.com/hansschenker/rxjs-ltl) | Temporal properties and obligations | M08 |
